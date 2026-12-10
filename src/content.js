@@ -57,7 +57,8 @@ const en = {
       tag: 'Business case · Public health',
       title: 'Dental GA waiting lists in Metro South',
       summary:
-        '84% of patients are past their clinical target. I sized the problem, costed four options and recommend validating the list before buying more theatre capacity.',
+        '84% of patients are past their clinical target. I sized the problem, traced its root causes and costed four options.',
+      soWhat: 'Validate the list before buying capacity: every 10% removed saves about $470k.',
       stack: 'Root cause · Options appraisal · Process mapping · Requirements',
       imageAlt: 'Share of the dental GA waiting list past target, Metro South vs Wide Bay',
     },
@@ -67,6 +68,7 @@ const en = {
       title: 'Can hospital data see water fluoridation?',
       summary:
         'Not really: 75% of the variation in dental admissions comes from which health service an area sits in.',
+      soWhat: "Don't benchmark areas on this indicator without adjusting for the service model.",
       stack: 'Python · Fixed effects · Variance decomposition',
       imageAlt: 'Dental preventable hospitalisations by health service and water supply',
     },
@@ -75,6 +77,7 @@ const en = {
       tag: 'Analysis · Energy policy',
       title: 'Are renters left behind by the battery rebate?',
       summary: 'Renter-heavy postcodes install 33% fewer batteries, even at the same socio-economic level.',
+      soWhat: "Renters are a large group the scheme isn't reaching; housing providers hold the most direct lever.",
       stack: 'Python · Census + CER joins · Weighted regression',
       imageAlt: 'Home battery uptake versus share of renters, Queensland postcodes',
     },
@@ -175,7 +178,8 @@ const es = {
       tag: 'Business case · Salud pública',
       title: 'Anestesia general dental: listas de espera en Metro South',
       summary:
-        'El 84% de los pacientes superó su plazo clínico. Dimensioné el problema, costeé cuatro opciones y recomiendo validar la lista antes de sumar quirófanos.',
+        'El 84% de los pacientes superó su plazo clínico. Dimensioné el problema, busqué sus causas y costeé cuatro opciones.',
+      soWhat: 'Validar la lista antes de comprar capacidad: cada 10% depurado ahorra unos A$470 mil.',
       stack: 'Causa raíz · Opciones · Mapeo de procesos · Requerimientos',
       imageAlt: 'Lista de anestesia general dental fuera de plazo, Metro South vs Wide Bay',
     },
@@ -185,6 +189,7 @@ const es = {
       title: '¿Se ve la fluoración del agua en los datos hospitalarios?',
       summary:
         'No realmente: el 75% de la variación en internaciones dentales depende del servicio de salud de cada zona.',
+      soWhat: 'No comparar zonas con este indicador sin ajustar por modelo de atención.',
       stack: 'Python · Efectos fijos · Descomposición de varianza',
       imageAlt: 'Internaciones dentales evitables por servicio de salud y tipo de agua',
     },
@@ -194,6 +199,7 @@ const es = {
       title: '¿El subsidio a baterías deja afuera a los inquilinos?',
       summary:
         'Los códigos postales con más inquilinos instalan 33% menos baterías, aun con el mismo nivel socioeconómico.',
+      soWhat: 'El programa no llega a muchos inquilinos; la vivienda social es la palanca más directa.',
       stack: 'Python · Cruces Census + CER · Regresión ponderada',
       imageAlt: 'Adopción de baterías según proporción de inquilinos, Queensland',
     },

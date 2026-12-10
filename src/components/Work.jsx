@@ -1,30 +1,40 @@
 import { profile } from '../content.js';
 import { useLanguage } from '../i18n.jsx';
+import { caseStudies } from '../caseStudies.js';
 
-function FeaturedCard({ project, onGithub, delay = 0 }) {
+function FeaturedCard({ project, caseLink, labels, delay = 0 }) {
   return (
     <article
       className={`card project ${project.wide ? 'project--wide' : ''}`}
       data-reveal
       style={{ '--delay': `${delay}ms` }}
     >
-      <a href={project.link} className="project__image" aria-label={`${project.title} ${onGithub}`}>
+      <a href={caseLink} className="project__image" aria-label={project.title}>
         <img src={project.image} alt={project.imageAlt} loading="lazy" />
       </a>
       <div className="project__body">
         <span className="eyebrow">{project.tag}</span>
         <h3>
-          <a href={project.link}>{project.title}</a>
+          <a href={caseLink}>{project.title}</a>
         </h3>
         <p className="muted">{project.summary}</p>
+        <p className="sowhat">
+          <strong>{labels.soWhat}:</strong> {project.soWhat}
+        </p>
         <p className="small">{project.stack}</p>
+        <div className="project__links">
+          <a href={caseLink} className="strong-link">{labels.readMore}</a>
+          <a href={project.link} className="small">GitHub ↗</a>
+        </div>
       </div>
     </article>
   );
 }
 
 export default function Work() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const cs = caseStudies[lang];
+  const caseLink = (id) => `#/projects/${cs.byId[id].slug}`;
   const [first, ...rest] = t.featured;
   return (
     <section id="work" className="section section--first">
@@ -33,10 +43,10 @@ export default function Work() {
         <a href={profile.githubRepo} className="strong-link">{t.work.githubLink}</a>
       </div>
 
-      <FeaturedCard project={first} onGithub={t.work.onGithub} />
+      <FeaturedCard project={first} caseLink={caseLink(first.id)} labels={cs.ui} />
       <div className="grid-2">
         {rest.map((p, i) => (
-          <FeaturedCard key={p.id} project={p} onGithub={t.work.onGithub} delay={i * 120} />
+          <FeaturedCard key={p.id} project={p} caseLink={caseLink(p.id)} labels={cs.ui} delay={i * 120} />
         ))}
       </div>
 
